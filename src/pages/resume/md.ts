@@ -30,9 +30,18 @@ export async function GET() {
     },
     variables: { frontmatter: entry.data },
   });
-  const { name, github, email } = entry.data;
+  const { name, github, email, website, location } = entry.data;
   const githubUsername = github.replace(/^https?:\/\/(www\.)?github\.com\//, "").replace(/\/$/, "");
-  const header = `# ${name}\n\n- [${githubUsername}@github](${github})\n- [${email}](mailto:${email})`;
+  const websiteLabel = website?.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+  const header = [
+    `# ${name}\n`,
+    location ? `- ${location}` : undefined,
+    website ? `- [${websiteLabel}](${website})` : undefined,
+    `- [${githubUsername}@github](${github})`,
+    `- [${email}](mailto:${email})`,
+  ]
+    .filter((line) => line !== undefined)
+    .join("\n");
   const body = renderText(tree, { components: components as unknown as TextComponents });
   const content = await prettier.format(`${(header + body).trim()}\n`, { parser: "markdown" });
   return new Response(content, { headers: downloadHeaders("md") });

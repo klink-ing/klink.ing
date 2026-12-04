@@ -70,6 +70,6 @@ const stintClassName = [
       )
     }
   </div>
-  <div class={styles.location}>{location}</div>
+  {location && <div class={styles.location}>{location}</div>}
   <slot />
 </div>

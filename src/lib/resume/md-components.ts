@@ -82,3 +82,8 @@ export const Heading: TextComponent<{ level: number }> = (attrs, children, rende
   const prefix = "#".repeat(attrs.level);
   return `\n\n${prefix} ${text}\n\n`;
 };
+
+export const a: TextComponent<{ href?: string }> = (attrs, children, render) => {
+  const text = render(children).trim();
+  return attrs.href ? `[${text}](${attrs.href})` : text;
+};

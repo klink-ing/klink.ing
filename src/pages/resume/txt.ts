@@ -32,8 +32,8 @@ export async function GET() {
     },
     variables: { frontmatter: entry.data },
   });
-  const { name, github, email } = entry.data;
-  const header = `${name}\n${github}\n${email}\n`;
+  const { name, github, email, website, location } = entry.data;
+  const header = `${[name, location, website, github, email].filter(Boolean).join("\n")}\n`;
   const body = renderText(tree, { components: components as unknown as TextComponents });
   const content = `${(header + body).trim()}\n`;
   return new Response(content, { headers: downloadHeaders("txt") });

@@ -1,0 +1,16 @@
+---
+import styles from "@/styles/resume.module.css";
+
+interface Props {
+  href: string;
+  title?: string;
+}
+
+const { href, title } = Astro.props;
+// Printed pages can't be clicked, so print shows the address after the text.
+const printLabel = href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+---
+
+<a href={href} title={title}
+  ><slot /><span class={styles.printUrl}>{` (${printLabel})`}</span></a
+>
