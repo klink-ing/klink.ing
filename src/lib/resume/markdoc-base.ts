@@ -14,6 +14,31 @@ const addListAttributes = (node: Node, attrs: Record<string, unknown>): void => 
   });
 };
 
+// Words joined by hyphens ("real-time") or an en dash ("1–2"). Browsers may
+// break a line after either character, so each match is kept on one line.
+const JOINED_WORD = /[\p{L}\p{N}]+(?:[-–][\p{L}\p{N}]+)+/gu;
+
+// A plain <span>, not the NoBreak tag: Astro only loads a tag's component when
+// the document uses that tag, so the transform can't rely on it being there.
+const wrapJoinedWords = (content: string) => {
+  const parts: (string | InstanceType<typeof Markdoc.Tag>)[] = [];
+  let last = 0;
+  for (const match of content.matchAll(JOINED_WORD)) {
+    if (match.index > last) {
+      parts.push(content.slice(last, match.index));
+    }
+    parts.push(new Markdoc.Tag("span", { style: "white-space: nowrap" }, [match[0]]));
+    last = match.index + match[0].length;
+  }
+  if (parts.length === 0) {
+    return content;
+  }
+  if (last < content.length) {
+    parts.push(content.slice(last));
+  }
+  return parts;
+};
+
 export const baseConfig: Config = {
   tags: {
     intro: { render: "Intro", attributes: {} },
@@ -42,8 +67,17 @@ export const baseConfig: Config = {
     },
     pageBreak: { render: "PageBreak", attributes: {}, selfClosing: true },
     nobreak: { render: "NoBreak", attributes: {} },
+    // Side by side in print, stacked on screen. Text renderers pass through.
+    printColumns: { render: "PrintColumns", attributes: {} },
+    printColumn: { render: "PrintColumn", attributes: {} },
   },
   nodes: {
+    text: {
+      ...Markdoc.nodes.text,
+      transform(node) {
+        return wrapJoinedWords(node.attributes.content as string);
+      },
+    },
     list: {
       render: "List",
       attributes: {

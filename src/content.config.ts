@@ -9,6 +9,8 @@ export const collections = {
       name: z.string(),
       github: z.string().url(),
       email: z.string().email(),
+      website: z.string().url().optional(),
+      location: z.string().optional(),
     }),
   }),
 };

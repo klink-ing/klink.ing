@@ -88,3 +88,8 @@ export const Heading: TextComponent<{ level: number }> = (attrs, children, rende
   }
   return `${render(children)}\n\n`;
 };
+
+export const a: TextComponent<{ href?: string }> = (attrs, children, render) => {
+  const text = render(children).trim();
+  return attrs.href ? `${text} (${attrs.href})` : text;
+};

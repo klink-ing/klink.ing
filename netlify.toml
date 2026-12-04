@@ -1,4 +1,7 @@
 [build]
+# The Netlify project's base directory setting is "website", which this
+# layout does not have. Build from the repository root.
+base = "."
 command = "pnpm build"
 publish = "dist"
 

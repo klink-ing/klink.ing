@@ -12,7 +12,10 @@ if (!entry) {
   throw new Error("resume entry not found");
 }
 const { Content } = await render(entry);
-const { name, github, email } = entry.data;
+const { name, github, email, website, location } = entry.data;
+const websiteLabel = website
+  ?.replace(/^https?:\/\/(www\.)?/, "")
+  .replace(/\/$/, "");
 const githubUsername = github
   .replace(/^https?:\/\/(www\.)?github\.com\//, "")
   .replace(/\/$/, "");
@@ -42,13 +45,25 @@ const githubUsername = github
       <article class={styles.resume}>
         <header>
           <Logo class={styles.printLogo} />
-          <h1>{name}</h1>
-          <ul>
-            <li>
-              <a target="_blank" href={github}>{githubUsername}@github</a>
-            </li>
-            <li><a href={`mailto:${email}`}>{email}</a></li>
-          </ul>
+          <div class={styles.headerInfo}>
+            <div class={styles.identity}>
+              <h1>{name}</h1>
+              {location && <span>{location}</span>}
+            </div>
+            <ul class={styles.contact}>
+              {
+                website && (
+                  <li>
+                    <a href={website}>{websiteLabel}</a>
+                  </li>
+                )
+              }
+              <li>
+                <a target="_blank" href={github}>{githubUsername}@github</a>
+              </li>
+              <li><a href={`mailto:${email}`}>{email}</a></li>
+            </ul>
+          </div>
         </header>
         <Content />
       </article>
