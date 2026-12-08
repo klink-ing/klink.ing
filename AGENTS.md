@@ -1,3 +1,7 @@
+# Deployment
+
+Netlify deploys this site from GitHub. Keep the repo public unless Netlify is upgraded to Pro: our current Netlify plan doesn't support continuous deployment from private repos owned by a GitHub organization, and this repo belongs to the `klink-ing` org. When it went private in December 2026, Netlify stopped building pushes and PRs, and the only sign was a warning in the Netlify dashboard. See the note at the top of `netlify.toml`.
+
 <!--VITE PLUS START-->
 
 # Using Vite+, the Unified Toolchain for the Web

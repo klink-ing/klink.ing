@@ -1,3 +1,11 @@
+# Keep this repo public. It's owned by the klink-ing GitHub organization, and
+# our Netlify plan doesn't support continuous deployment from organization
+# repos once they're private. When we made it private in December 2026, Netlify
+# stopped building pushes and PRs, and nothing showed up on GitHub. Before
+# making it private, move the repo to a personal account or upgrade Netlify to
+# Pro. The only sign is a warning in the Netlify dashboard: "Continuous
+# deployment needs attention — organization-owned private repository detected".
+
 [build]
 # The Netlify project's base directory setting is "website", which this
 # layout does not have. Build from the repository root.
