@@ -3,7 +3,7 @@
 minimumReleaseAge: 1440
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@latest
-  vitest: npm:@voidzero-dev/vite-plus-test@latest
+  vitest: 5.1.2
   vite-plus: latest
 overrides:
   vite: "catalog:"
